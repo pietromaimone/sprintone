@@ -1,0 +1,9 @@
+id,tipo,descricao,rodovia,km,sentido,lat,lon,instalacao,vida_util_anos,estado,trecho_critico,redundante,disponibilidade_30d,alarmes_leves,alarmes_medios,alarmes_graves,alarme_grave_ativo,indicador_tecnico,dias_desde_preventiva,intervalo_preventiva_dias
+CFTV-0412,CFTV,Camera PTZ - serra,RD-101,41.2,Norte,-23.32,-46.58,2021-03-10,8,Operando,True,False,99.1,2,0,0,False,0.8,60,90
+PMV-0087,PMV,Painel fixo - aproximacao pedagio,RD-101,58.0,Sul,-23.18,-46.7,2017-08-22,10,Operando,False,False,93.5,6,4,0,False,95.5,150,120
+SAT-0215,SAT,Laco indutivo - 3 faixas,RD-202,12.5,Leste,-23.48,-46.4,2015-05-04,10,Falha,False,False,61.0,3,5,3,True,38.0,200,180
+SCA-0031,SCA,Estacao meteorologica com visibilimetro,RD-101,66.8,Ambos,-23.09,-46.78,2020-11-15,10,Operando,True,False,97.0,4,2,0,False,88.0,95,90
+CBX-1103,Callbox,Telefone de emergencia,RD-202,23.0,Leste,-23.44,-46.31,2022-02-01,10,Operando,False,True,99.6,1,0,0,False,12.7,40,180
+CBX-1121,Callbox,Telefone de emergencia - sem sinal celular,RD-202,31.0,Oeste,-23.41,-46.24,2014-06-30,10,Operando,True,False,88.0,2,3,1,False,11.8,260,180
+CFTV-0455,CFTV,Camera fixa - trecho urbano,RD-202,5.0,Oeste,-23.53,-46.47,2023-09-12,8,Operando,False,True,98.2,18,0,0,False,1.5,30,90
+PMV-0102,PMV,Painel fixo - antes da serra,RD-101,70.1,Norte,-23.05,-46.82,2019-04-18,10,Operando,True,False,98.8,2,1,0,False,97.0,70,120

@@ -1,0 +1,59 @@
+digraph Modelo {
+  rankdir=LR; nodesep=0.5; ranksep=0.9;
+  graph [fontname="DejaVu Sans", fontsize=13, label="Modelo de dados do CMA (entidades principais)", labelloc=t, pad=0.3];
+  node [fontname="DejaVu Sans", fontsize=9.5, shape=plain];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#5d6d7e", arrowhead=crow, arrowtail=tee, dir=both];
+
+  ativo [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#34495e" port="h"><font color="white"><b>ATIVO</b></font></td></tr>
+    <tr><td align="left"><b>id_ativo</b> (PK) – ex.: PMV-0087</td></tr>
+    <tr><td align="left">tipo (CFTV, PMV, SAT, SCA, Callbox)</td></tr>
+    <tr><td align="left">fabricante, modelo, nº de série</td></tr>
+    <tr><td align="left">rodovia, km, sentido, lat, lon</td></tr>
+    <tr><td align="left">data_instalacao, vida_util_anos</td></tr>
+    <tr><td align="left">trecho_critico, redundante</td></tr>
+    <tr><td align="left">criticidade (1–5)</td></tr>
+    <tr><td align="left">estado_operacional</td></tr>
+  </table>>];
+
+  leitura [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#1f6fb2" port="h"><font color="white"><b>LEITURA</b></font></td></tr>
+    <tr><td align="left"><b>id_leitura</b> (PK)</td></tr>
+    <tr><td align="left">id_ativo (FK), data_hora</td></tr>
+    <tr><td align="left">online (sim/não)</td></tr>
+    <tr><td align="left">indicador_tecnico, unidade</td></tr>
+    <tr><td align="left">temperatura, tensão (opcional)</td></tr>
+  </table>>];
+
+  alarme [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#C0392B" port="h"><font color="white"><b>ALARME</b></font></td></tr>
+    <tr><td align="left"><b>id_alarme</b> (PK)</td></tr>
+    <tr><td align="left">id_ativo (FK), data_hora_inicio/fim</td></tr>
+    <tr><td align="left">codigo, descricao</td></tr>
+    <tr><td align="left">severidade (leve, médio, grave)</td></tr>
+    <tr><td align="left">reconhecido, encerrado</td></tr>
+  </table>>];
+
+  os [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#d35400" port="h"><font color="white"><b>ORDEM_SERVICO</b></font></td></tr>
+    <tr><td align="left"><b>id_os</b> (PK)</td></tr>
+    <tr><td align="left">id_ativo (FK), tipo (corretiva,</td></tr>
+    <tr><td align="left">preventiva, preditiva, inspeção)</td></tr>
+    <tr><td align="left">abertura, conclusão, causa, solução</td></tr>
+    <tr><td align="left">peças trocadas, custo, equipe</td></tr>
+  </table>>];
+
+  diag [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#2E8B57" port="h"><font color="white"><b>DIAGNOSTICO</b></font></td></tr>
+    <tr><td align="left"><b>id_diag</b> (PK)</td></tr>
+    <tr><td align="left">id_ativo (FK), data_hora</td></tr>
+    <tr><td align="left">5 notas, IS, classe</td></tr>
+    <tr><td align="left">inclinação b, R², dias até IS 40</td></tr>
+    <tr><td align="left">risco, ação, prazo, justificativa</td></tr>
+  </table>>];
+
+  ativo:h:e -> leitura:h:w [label="1 : N"];
+  ativo:h:e -> alarme:h:w [label="1 : N"];
+  ativo:h:e -> os:h:w[label="1 : N"];
+  ativo:h:e -> diag:h:w[label="1 : N"];
+}
