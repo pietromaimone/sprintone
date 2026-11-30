@@ -6,10 +6,9 @@
 
 ---
 
-## Equipe
+## 
 
-| Nome |
-|---|---|
+
 | Pietro Maimone |
 
 ---
