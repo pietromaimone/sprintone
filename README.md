@@ -22,7 +22,7 @@
 5. [Painel operacional](#5-painel-operacional)
 6. [O papel da análise computacional e da IA](#6-o-papel-da-análise-computacional-e-da-ia)
 7. [Plano para a Sprint 2](#7-plano-para-a-sprint-2)
-8. [Estrutura do repositório e como rodar](#8-estrutura-do-repositório-e-como-rodar)
+8. [Estrutura do repositório](#8-estrutura-do-repositório)
 9. [Fontes consultadas](#9-fontes-consultadas)
 
 **Opções de aprofundamento escolhidas**
@@ -197,7 +197,7 @@ Separamos os dados em **cinco entidades**. O cadastro muda pouco; leituras e ala
 O cadastro completo dos 8 equipamentos está em [`data/equipamentos_simulados.csv`](data/equipamentos_simulados.csv) e o histórico diário do índice em [`data/historico_indice_saude.csv`](data/historico_indice_saude.csv).
 
 **Como consultar e atualizar:**
-- **Consultar um ativo pelo ID:** dicionário (tabela *hash*) `ativos["PMV-0087"]`, com acesso em tempo constante, O(1).
+- **Consultar um ativo pelo ID:** dicionário (tabela *hash*) indexado pelo ID (ex.: buscar direto "PMV-0087"), com acesso em tempo constante, O(1).
 - **Listar ativos de um trecho:** lista ordenada por km + **busca binária**, O(log n).
 - **Atualizar:** cada nova leitura ou alarme é **acrescentada** (nunca sobrescrita) com data/hora, o que garante a rastreabilidade. Só o campo `estado` do cadastro é alterado, e a alteração também gera um registro no histórico.
 
@@ -205,36 +205,41 @@ O cadastro completo dos 8 equipamentos está em [`data/equipamentos_simulados.cs
 
 | Necessidade do CMA | Estrutura / algoritmo | Por quê |
 |---|---|---|
-| Achar um ativo pelo ID | Dicionário (`dict`) | Acesso direto O(1) |
+| Achar um ativo pelo ID | Dicionário (tabela *hash*) | Acesso direto O(1) |
 | Achar ativos por km em uma rodovia | Lista ordenada + busca binária | O(log n): com 1.000 ativos, ~10 comparações |
 | Ranking de ativos por risco | **Merge sort** | O(n log n), estável (empates mantêm a ordem) |
 | Fila de atendimento | *Heap* (fila de prioridade) | Sempre entrega o mais urgente em O(log n) |
-| Últimas leituras de um ativo | `deque` com tamanho máximo (janela móvel) | Guarda só os últimos N dias sem crescer sem limite |
+| Últimas leituras de um ativo | Fila circular com tamanho máximo (janela móvel) | Guarda só os últimos N dias sem crescer sem limite |
 
-No nosso script, a busca binária encontrou o `SCA-0031` (RD-101, km 66,8) em **2 passos**, e o *heap* devolveu o `CBX-1121` como o primeiro da fila.
+**Exemplo com os dados simulados:** os 4 ativos da RD-101 ordenados por km são CFTV-0412 (41,2), PMV-0087 (58,0), SCA-0031 (66,8) e PMV-0102 (70,1). Para achar o equipamento do km 66,8, a busca binária olha primeiro o meio da lista (km 58,0, menor que o procurado), descarta a metade da esquerda e encontra o `SCA-0031` no **2º passo**. Na fila de prioridade, o primeiro a sair é o `CBX-1121`, que tem o maior risco.
 
-```python
-def busca_binaria(lista_ordenada, chave, campo):
-    ini, fim = 0, len(lista_ordenada) - 1
-    while ini <= fim:
-        meio = (ini + fim) // 2
-        valor = lista_ordenada[meio][campo]
-        if valor == chave:
-            return lista_ordenada[meio]
-        if valor < chave:
-            ini = meio + 1
-        else:
-            fim = meio - 1
-    return None
+**Busca binária em pseudocódigo:**
+
+```
+ALGORITMO BuscaBinaria(lista ordenada por km, km procurado)
+    início ← primeira posição
+    fim ← última posição
+    ENQUANTO início ≤ fim FAÇA
+        meio ← (início + fim) / 2, arredondado para baixo
+        SE km do ativo no meio = km procurado ENTÃO
+            RETORNE o ativo do meio
+        SENÃO SE km do ativo no meio < km procurado ENTÃO
+            início ← meio + 1        // descarta a metade da esquerda
+        SENÃO
+            fim ← meio − 1           // descarta a metade da direita
+        FIM SE
+    FIM ENQUANTO
+    RETORNE "não encontrado"
+FIM
 ```
 
 ### 3.3 Opção B – Algoritmo e fluxograma de classificação
 
 Como **algoritmos, condicionais, repetições e funções** aparecem na solução:
 
-- **Repetição:** a cada ciclo (ex.: 15 min), o CMA percorre todos os ativos (`for ativo in ativos`).
-- **Funções:** cada nota é uma função pequena e testável (`nota_disponibilidade()`, `nota_alarmes()`, `normalizar_tecnico()`, `nota_manutencao()`, `nota_idade()`).
-- **Condicionais:** travas de segurança, classificação por faixas e regras de ação (`if/elif/else`).
+- **Repetição:** a cada ciclo (ex.: 15 min), o CMA percorre todos os ativos, um por um ("para cada ativo da lista, faça...").
+- **Funções:** cada nota é calculada por uma função pequena e independente (nota de disponibilidade, de alarmes, do sinal técnico, de manutenção e de idade), que pode ser testada separadamente e reaproveitada para todos os tipos de equipamento.
+- **Condicionais:** travas de segurança, classificação por faixas e regras de ação ("se..., senão se..., senão...").
 
 ![Fluxograma de classificação](docs/img/fluxograma_classificacao.png)
 
@@ -423,7 +428,7 @@ A lógica clássica é **risco = probabilidade × impacto**: (100 − IS) repres
 
 ![Protótipo do painel](docs/img/prototipo_painel.png)
 
-*Protótipo gerado pelo script com os dados simulados. Na Sprint 2, ele será interativo.*
+*Protótipo estático montado pela equipe com os dados simulados. Na Sprint 2, ele será interativo.*
 
 | Área do painel | O que mostra | Para quem / para quê |
 |---|---|---|
@@ -453,7 +458,7 @@ A lógica clássica é **risco = probabilidade × impacto**: (100 − IS) repres
 
 **Princípio da equipe: decisão explicável.** Toda recomendação sai com a justificativa ("risco 18,1; tendência cruza IS 40 em 29 dias"). O gestor sabe **por que** o sistema sugeriu algo e pode discordar. Preferimos regras transparentes a uma "caixa-preta", porque decisões de manutenção afetam a segurança e precisam ser auditáveis pela concessionária e pelo poder concedente.
 
-**Uso de IA neste trabalho:** usamos assistentes de IA para apoiar a organização das ideias, revisar o texto e gerar partes do código. A escolha das variáveis, dos pesos, das travas, dos limites e das regras de priorização foi discutida e definida pela equipe, e todas as fontes foram verificadas.
+**Uso de IA neste trabalho:** usamos assistentes de IA para apoiar a organização das ideias, revisar o texto e montar os gráficos. A escolha das variáveis, dos pesos, das travas, dos limites e das regras de priorização foi discutida e definida pela equipe, e todas as fontes foram verificadas.
 
 ---
 
@@ -463,7 +468,7 @@ A lógica clássica é **risco = probabilidade × impacto**: (100 − IS) repres
 
 1. **Base de dados** em SQLite com as 5 entidades da Seção 3.1.
 2. **Gerador de dados simulados** mais rico: 50 ou mais ativos, 90 dias de leituras a cada 15 min, alarmes e OS.
-3. **Módulo de cálculo** (IS, classificação, regressão, risco, regras), aproveitando o `cma_sprint1.py`, com **testes automatizados**.
+3. **Módulo de cálculo** (IS, classificação, regressão, risco, regras), seguindo as fórmulas e regras definidas nesta Sprint, com **testes automatizados**.
 4. **API** para consultar ativos, diagnósticos e fila.
 5. **Painel interativo** com mapa, tendências, comparação, fila e detalhe do ativo.
 6. **Validação do modelo:** verificar com o histórico simulado se ativos com IS baixo de fato falharam mais e ajustar os pesos.
@@ -493,35 +498,19 @@ A lógica clássica é **risco = probabilidade × impacto**: (100 − IS) repres
 
 ---
 
-## 8. Estrutura do repositório e como rodar
+## 8. Estrutura do repositório
 
 ```
 ├── README.md                          ← este documento
-├── src/
-│   └── cma_sprint1.py                 ← prova de conceito: IS, regras, regressão, gráficos
 ├── data/
-│   ├── equipamentos_simulados.csv     ← cadastro + condição dos 8 ativos
+│   ├── equipamentos_simulados.csv     ← cadastro + condição dos 8 ativos simulados
 │   ├── historico_indice_saude.csv     ← 30 dias de IS por ativo
-│   └── resultado_diagnostico.csv      ← saída do CMA (IS, risco, ação, justificativa)
+│   └── resultado_diagnostico.csv      ← diagnóstico (IS, risco, ação, justificativa)
 └── docs/
-    ├── diagramas/                     ← fontes dos diagramas (Graphviz .dot)
     └── img/                           ← diagramas e gráficos usados no README
 ```
 
-**Para reproduzir os números e os gráficos:**
-
-```bash
-pip install numpy matplotlib
-python src/cma_sprint1.py
-```
-
-**Para redesenhar os diagramas** (requer Graphviz):
-
-```bash
-dot -Tpng docs/diagramas/arquitetura_cma.dot -o docs/img/arquitetura_cma.png
-```
-
-> A Sprint 1 não exige código. O script existe para **provar que as fórmulas e as regras funcionam** e para gerar os números deste documento de forma reproduzível.
+> Conforme o enunciado, esta Sprint não inclui código funcional. Os cálculos de exemplo (índice de saúde, regressão e risco) estão demonstrados passo a passo no próprio documento e podem ser conferidos à mão ou em planilha.
 
 ---
 
@@ -560,5 +549,4 @@ dot -Tpng docs/diagramas/arquitetura_cma.dot -o docs/img/arquitetura_cma.png
 - IBM Community. *IBM Maximo Health 9.2 – AIM models.* https://community.ibm.com/community/user/blogs/shaurya-sandoo/2026/08/12/ibm-maximo-health-92-aim-models
 
 **Referências técnicas**
-- Documentação Python: https://docs.python.org/pt-br/3/ (estruturas de dados, `heapq`, `collections.deque`)
-- NumPy – `polyfit` (usado para conferir a regressão implementada manualmente): https://numpy.org/doc/stable/reference/generated/numpy.polyfit.html
+- Documentação Python – estruturas de dados (referência para a Sprint 2): https://docs.python.org/pt-br/3/tutorial/datastructures.html
