@@ -1,5 +1,0 @@
-Challenge FIAP 2026.2 - Motiva | Sprint 1
-Equipe: [nome da equipe]
-
-Repositorio GitHub:
-https://github.com/pietromaimone/sprintone
