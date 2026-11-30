@@ -1,22 +1,16 @@
 # CMA – Centro Inteligente de Monitoramento de Ativos Rodoviários
 
-**Challenge FIAP 2026.2 – Motiva | Sprint 1: pesquisa e documentação**
 
-> **Pergunta central:** como transformar dados de condição de ativos rodoviários em decisões de manutenção preditiva, rastreáveis e orientadas por risco?
+
+> **objetivo:** como transformar dados de condição de ativos rodoviários em decisões de manutenção preditiva, rastreáveis e orientadas por risco?
 
 ---
 
 ## Equipe
 
-| Nome | RM |
+| Nome |
 |---|---|
-| Pietro Maimone | RM00000 |
-| _Integrante 2_ | RM00000 |
-| _Integrante 3_ | RM00000 |
-| _Integrante 4_ | RM00000 |
-| _Integrante 5_ | RM00000 |
-
-**Nome da equipe:** _[preencher]_
+| Pietro Maimone |
 
 ---
 
