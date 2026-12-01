@@ -1,9 +1,0 @@
-id,tipo,s_disp,s_alarm,s_tec,s_man,s_idade,is_bruto,is_final,trava,classe,criticidade,risco,reg_b,reg_r2,dias_ate_atencao,dias_ate_critico,acao,prazo,motivo
-CBX-1121,Callbox,40.0,50.66,23.08,55.56,0.0,37.61,37.61,,Critico,5,62.39,-0.77,0.91,,,Priorizar atendimento,ate 4 h,risco 62.4
-SAT-0215,SAT,0.0,23.69,38.0,88.89,0.0,26.86,20,equipamento em falha (teto 20),Critico,3,48.0,-1.58,0.98,,,Programar manutencao,ate 72 h,risco 48.0; degradacao acelerada
-PMV-0087,PMV,67.5,48.68,55.0,75.0,14.26,56.1,56.1,,Atencao,4,35.12,-0.41,0.7,,40.76,Programar manutencao,ate 72 h,risco 35.1
-SCA-0031,SCA,85.0,67.03,88.0,94.44,63.69,80.39,80.39,,Normal,5,19.61,-0.89,0.9,11.69,45.21,Inspecionar,ate 7 dias,risco 19.6
-PMV-0102,PMV,94.0,81.87,70.0,100.0,42.15,81.88,81.88,,Normal,5,18.12,-1.44,0.96,8.06,28.89,Programar manutencao,ate 72 h,risco 18.1; tendencia cruza IS 40 em 29 dias; degradacao acelerada
-CFTV-0455,CFTV,91.0,48.68,85.0,100.0,83.97,79.87,79.87,,Normal,3,12.08,-0.08,0.07,,,Monitorar,rotina,risco 12.1
-CFTV-0412,CFTV,95.5,92.31,92.0,100.0,49.04,90.03,90.03,,Normal,5,9.97,-0.05,0.06,,,Monitorar,rotina,risco 10.0
-CBX-1103,Callbox,98.0,96.08,92.31,100.0,76.83,94.56,94.56,,Normal,3,3.26,-0.08,0.08,,,Monitorar,rotina,risco 3.3
