@@ -229,7 +229,12 @@ Escolhi 75 e 50, em vez de faixas iguais, para que o sistema avise **mais cedo**
 
 ### 4.1 Opção A – Regras de prioridade
 
-O sistema junta a **classe** (como o equipamento está) com a **criticidade** (o quanto ele importa no local) para decidir a ação. A criticidade é agrupada em baixa (1 ou 2), média (3) e alta (4 ou 5).
+A nota de saúde também mostra o **risco de falha**: quanto menor a nota, maior a chance de o equipamento quebrar. Assim, o sistema combina três informações para decidir a ação:
+- **Condição:** a classe do equipamento (normal, atenção ou crítico)
+- **Risco de falha:** a nota de saúde (quanto menor, mais perto de quebrar)
+- **Criticidade:** o quanto o equipamento importa naquele local
+
+A classe já resume a condição e o risco de falha, por isso a tabela abaixo cruza a **classe** com a **criticidade**. A criticidade é agrupada em baixa (1 ou 2), média (3) e alta (4 ou 5).
 
 | | Criticidade baixa (1-2) | Criticidade média (3) | Criticidade alta (4-5) |
 |---|---|---|---|
