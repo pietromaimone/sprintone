@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="525pt" height="602pt"
+ viewBox="0.00 0.00 525.20 602.20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(21.6 580.6)">
+<polygon fill="white" stroke="transparent" points="-21.6,21.6 -21.6,-580.6 503.6,-580.6 503.6,21.6 -21.6,21.6"/>
+<text text-anchor="middle" x="241" y="-542.2" font-family="Arial" font-size="16.00">Arquitetura do CMA</text>
+<text text-anchor="middle" x="241" y="-524.2" font-family="Arial" font-size="16.00"> </text>
+<g id="node1" class="node">
+<path fill="#eaf2f8" stroke="#5d6d7e" stroke-width="1.2" d="M356,-515C356,-515 12,-515 12,-515 6,-515 0,-509 0,-503 0,-503 0,-470 0,-470 0,-464 6,-458 12,-458 12,-458 356,-458 356,-458 362,-458 368,-464 368,-470 368,-470 368,-503 368,-503 368,-509 362,-515 356,-515"/>
+<text text-anchor="middle" x="184" y="-496.4" font-family="Arial" font-size="12.00">1. GERAR</text>
+<text text-anchor="middle" x="184" y="-483.4" font-family="Arial" font-size="12.00">Câmeras, estações meteorológicas e telefones de emergência</text>
+<text text-anchor="middle" x="184" y="-470.4" font-family="Arial" font-size="12.00">enviam: se estão ligados, alarmes e leituras</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef9e7" stroke="#5d6d7e" stroke-width="1.2" d="M323,-425C323,-425 45,-425 45,-425 39,-425 33,-419 33,-413 33,-413 33,-380 33,-380 33,-374 39,-368 45,-368 45,-368 323,-368 323,-368 329,-368 335,-374 335,-380 335,-380 335,-413 335,-413 335,-419 329,-425 323,-425"/>
+<text text-anchor="middle" x="184" y="-406.4" font-family="Arial" font-size="12.00">2. RECEBER E ORGANIZAR</text>
+<text text-anchor="middle" x="184" y="-393.4" font-family="Arial" font-size="12.00">Padroniza os dados e corrige erros</text>
+<text text-anchor="middle" x="184" y="-380.4" font-family="Arial" font-size="12.00">(datas, nomes, dados faltando)</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#5d6d7e" stroke-width="1.2" d="M184,-457.66C184,-450.52 184,-442.74 184,-435.2"/>
+<polygon fill="#5d6d7e" stroke="#5d6d7e" stroke-width="1.2" points="187.5,-435.16 184,-425.16 180.5,-435.16 187.5,-435.16"/>
+</g>
+<g id="node3" class="node">
+<path fill="#f4ecf7" stroke="#5d6d7e" stroke-width="1.2" d="M323,-335C323,-335 45,-335 45,-335 39,-335 33,-329 33,-323 33,-323 33,-290 33,-290 33,-284 39,-278 45,-278 45,-278 323,-278 323,-278 329,-278 335,-284 335,-290 335,-290 335,-323 335,-323 335,-329 329,-335 323,-335"/>
+<text text-anchor="middle" x="184" y="-316.4" font-family="Arial" font-size="12.00">3. GUARDAR</text>
+<text text-anchor="middle" x="184" y="-303.4" font-family="Arial" font-size="12.00">Banco de dados: cadastro + histórico</text>
+<text text-anchor="middle" x="184" y="-290.4" font-family="Arial" font-size="12.00">(tudo com data e hora)</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#5d6d7e" stroke-width="1.2" d="M184,-367.66C184,-360.52 184,-352.74 184,-345.2"/>
+<polygon fill="#5d6d7e" stroke="#5d6d7e" stroke-width="1.2" points="187.5,-345.16 184,-335.16 180.5,-345.16 187.5,-345.16"/>
+</g>
+<g id="node4" class="node">
+<path fill="#e9f7ef" stroke="#5d6d7e" stroke-width="1.2" d="M323,-245C323,-245 45,-245 45,-245 39,-245 33,-239 33,-233 33,-233 33,-200 33,-200 33,-194 39,-188 45,-188 45,-188 323,-188 323,-188 329,-188 335,-194 335,-200 335,-200 335,-233 335,-233 335,-239 329,-245 323,-245"/>
+<text text-anchor="middle" x="184" y="-226.4" font-family="Arial" font-size="12.00">4. CALCULAR</text>
+<text text-anchor="middle" x="184" y="-213.4" font-family="Arial" font-size="12.00">Nota de saúde (0 a 100) e classe</text>
+<text text-anchor="middle" x="184" y="-200.4" font-family="Arial" font-size="12.00">Normal / Atenção / Crítico</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#5d6d7e" stroke-width="1.2" d="M184,-277.66C184,-270.52 184,-262.74 184,-255.2"/>
+<polygon fill="#5d6d7e" stroke="#5d6d7e" stroke-width="1.2" points="187.5,-255.16 184,-245.16 180.5,-255.16 187.5,-255.16"/>
+</g>
+<g id="node5" class="node">
+<path fill="#fdedec" stroke="#5d6d7e" stroke-width="1.2" d="M323,-134C323,-134 45,-134 45,-134 39,-134 33,-128 33,-122 33,-122 33,-89 33,-89 33,-83 39,-77 45,-77 45,-77 323,-77 323,-77 329,-77 335,-83 335,-89 335,-89 335,-122 335,-122 335,-128 329,-134 323,-134"/>
+<text text-anchor="middle" x="184" y="-115.4" font-family="Arial" font-size="12.00">5. DECIDIR</text>
+<text text-anchor="middle" x="184" y="-102.4" font-family="Arial" font-size="12.00">Classe + criticidade (1 a 5) → ação e prazo</text>
+<text text-anchor="middle" x="184" y="-89.4" font-family="Arial" font-size="12.00">Monitorar / Inspecionar / Programar / Priorizar</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#5d6d7e" stroke-width="1.2" d="M184,-187.99C184,-174.8 184,-158.78 184,-144.45"/>
+<polygon fill="#5d6d7e" stroke="#5d6d7e" stroke-width="1.2" points="187.5,-144.38 184,-134.38 180.5,-144.38 187.5,-144.38"/>
+</g>
+<g id="node6" class="node">
+<path fill="#eaeded" stroke="#5d6d7e" stroke-width="1.2" d="M323,-44C323,-44 45,-44 45,-44 39,-44 33,-38 33,-32 33,-32 33,-12 33,-12 33,-6 39,0 45,0 45,0 323,0 323,0 329,0 335,-6 335,-12 335,-12 335,-32 335,-32 335,-38 329,-44 323,-44"/>
+<text text-anchor="middle" x="184" y="-25.4" font-family="Arial" font-size="12.00">6. MOSTRAR</text>
+<text text-anchor="middle" x="184" y="-12.4" font-family="Arial" font-size="12.00">Painel do gestor e aviso à equipe de manutenção</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#5d6d7e" stroke-width="1.2" d="M184,-76.91C184,-69.63 184,-61.72 184,-54.26"/>
+<polygon fill="#5d6d7e" stroke="#5d6d7e" stroke-width="1.2" points="187.5,-54.12 184,-44.12 180.5,-54.12 187.5,-54.12"/>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#d35400" stroke-width="1.2" stroke-dasharray="5,2" d="M312,-44.05C328.03,-51.91 342.46,-62.57 353,-77 397.04,-137.3 395.99,-183.95 353,-245 345.21,-256.07 335.2,-265.12 323.94,-272.52"/>
+<polygon fill="#d35400" stroke="#d35400" stroke-width="1.2" points="321.85,-269.7 315.11,-277.87 325.48,-275.68 321.85,-269.7"/>
+<text text-anchor="middle" x="433.5" y="-164" font-family="Arial" font-size="10.00" fill="#d35400"> &#160;conserto feito</text>
+<text text-anchor="middle" x="433.5" y="-153" font-family="Arial" font-size="10.00" fill="#d35400"> &#160;volta para o histórico</text>
+</g>
+</g>
+</svg>
