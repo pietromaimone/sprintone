@@ -4,9 +4,9 @@
 
 ## Equipe
 
-| Nome | RM |
+| Nome | 
 |---|---|
-| Pietro Maimone | RM[preencher] |
+| Pietro Maimone | 
 
 ---
 
