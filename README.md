@@ -5,7 +5,7 @@
 ## Equipe
 
 | Nome | 
-|---|---|
+
 | Pietro Maimone | 
 
 ---
