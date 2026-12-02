@@ -1,6 +1,6 @@
 # CMA – Centro Inteligente de Monitoramento de Ativos Rodoviários
 
-**Challenge FIAP 2026.2 – Motiva | Sprint 1**
+
 
 ## Equipe
 
