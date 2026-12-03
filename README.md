@@ -4,7 +4,6 @@
 
 ## Equipe
 
-| Nome | 
 
 | Pietro Maimone | 
 
